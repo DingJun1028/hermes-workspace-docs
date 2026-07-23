@@ -30,7 +30,7 @@ import { getStateDir } from './workspace-state-dir'
 // ---------------------------------------------------------------------------
 
 export type HubSourceTrust = 'official' | 'community' | 'unverified'
-export type HubSourceFormat = 'smithery' | 'generic-json'
+export type HubSourceFormat = 'smithery' | 'mcp-registry' | 'generic-json'
 
 export interface HubSourceEntry {
   id: string
@@ -73,6 +73,15 @@ export const BUILTIN_SOURCES: Array<HubSourceEntry> = [
     builtin: true,
   },
   {
+    id: 'mcp-registry',
+    name: 'Official MCP Registry',
+    url: 'https://registry.modelcontextprotocol.io/v0/servers',
+    trust: 'official',
+    format: 'mcp-registry',
+    enabled: true,
+    builtin: true,
+  },
+  {
     id: 'local-file',
     name: 'Local Presets',
     url: 'file://~/.hermes/mcp-presets.json',
@@ -95,7 +104,7 @@ const VALID_TRUST: ReadonlySet<string> = new Set([
   'community',
   'unverified',
 ])
-const VALID_FORMAT: ReadonlySet<string> = new Set(['smithery', 'generic-json'])
+const VALID_FORMAT: ReadonlySet<string> = new Set(['smithery', 'mcp-registry', 'generic-json'])
 const KNOWN_TOP_FIELDS = new Set(['version', 'sources'])
 
 // ---------------------------------------------------------------------------

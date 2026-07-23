@@ -5,7 +5,7 @@ import type { McpClientInput } from '../../types/mcp'
 
 export type HubTrust = 'official' | 'community' | 'unverified'
 /** Built-in source identifiers. User sources use the form `'user:<sourceId>'`. */
-export type HubSource = 'mcp-get' | 'local' | 'user' | `user:${string}`
+export type HubSource = 'mcp-get' | 'mcp-registry' | 'local' | 'user' | `user:${string}`
 
 export interface HubMcpEntry {
   /** Unique key within its source: `<source>:<name>` */

@@ -87,9 +87,9 @@ export async function traceLangfuse<T>(
 export async function shutdownLangfuse() {
   if (!client) return
   try {
-    await client.flushAsync();
-    if (typeof (client as any).shutdownAsync === "function") {
-      await (client as any).shutdownAsync();
+    await client.flushAsync()
+    if (typeof (client as any).shutdownAsync === 'function') {
+      await (client as any).shutdownAsync()
     }
   } catch {
     // ignore flush errors in cleanup

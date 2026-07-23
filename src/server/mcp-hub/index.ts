@@ -12,6 +12,7 @@
 import { readHubSources } from '../mcp-hub-sources-store'
 import { fetchLocalFile } from './sources/local-file'
 import { fetchMcpGet } from './sources/mcp-get'
+import { fetchMcpRegistry } from './sources/mcp-registry'
 import { fetchGenericJson } from './sources/generic-json'
 import type { HubMcpEntry, HubSource, HubTrust } from './types'
 
@@ -99,6 +100,18 @@ async function fetchSource(source: HubSource): Promise<SourceResult> {
       warnings: res.warnings,
       degraded: res.degraded,
       sourceLabel: 'mcp-get',
+    }
+  }
+  if (source === 'mcp-registry') {
+    const res = await fetchWithTimeout(
+      (signal) => fetchMcpRegistry(signal),
+      PER_SOURCE_TIMEOUT_MS,
+    )
+    return {
+      entries: res.entries,
+      warnings: res.warnings,
+      degraded: res.degraded,
+      sourceLabel: 'mcp-registry',
     }
   }
   return { entries: [], sourceLabel: source }
