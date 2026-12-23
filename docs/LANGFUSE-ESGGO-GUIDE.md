@@ -57,7 +57,7 @@ LANGFUSE_BASE_URL=https://cloud.langfuse.com
 | ---------------------------- | ---------------------- | ----------------------------- |
 | Langfuse Cloud (EU)          | ESGGO 官方 SaaS 整合   | 免費額度適合 PoC              |
 | Langfuse Cloud (US/JP/HIPAA) | 法規需求               | 依 region 選擇                |
-| Self-host (Docker)           | VPS：161.118.252.147   | 需 1-2 CPU / 1GB+ RAM         |
+| Self-host (Docker)           | VPS（主機位址部署需自填）   | 需 1-2 CPU / 1GB+ RAM         |
 | Self-host (QNAP / NAS)       | 24/7 內部觀察 + 不上雲 | 與 HERMES-QNAP-SKILLBOOK 整合 |
 
 ---
@@ -100,4 +100,4 @@ LANGFUSE_BASE_URL=https://cloud.langfuse.com
 
 1. 我幫你在 hermes-workspace 建立 Langfuse wrapper / env template
 2. 更新 blueprint 文件，把 Langfuse 納入所有 cron/webhook 任務
-3. 若你要 self-host，我可以幫你在 Oracle VPS 上佈 Langfuse container
+3. 若你要 self-host，我可以幫你在 VPS 上佈 Langfuse container
